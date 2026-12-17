@@ -1,0 +1,746 @@
+{
+ "note": "Expected results for the first 24 steps of repo_story only. Floating point scores are compared with a tolerance of 1e-6. The remaining steps are intentionally not given.",
+ "steps": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23
+ ],
+ "results": [
+  [
+   {
+    "seq": 1,
+    "status": "APPLIED",
+    "head_seq": 1
+   }
+  ],
+  {
+   "head_seq": 1,
+   "head_commit_id": "c0122"
+  },
+  {
+   "status": "ANSWER",
+   "seq": 1,
+   "commit_id": "c0122",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "svc/auth/session.py",
+     "symbol": "encode_ticket",
+     "start_line": 24,
+     "end_line": 30,
+     "chunk_id": "3a27f79231d8",
+     "score": 0.032522,
+     "bm25": 3.049501,
+     "cosine": 0.424425
+    },
+    {
+     "rank": 2,
+     "path": "src/legacy/old_cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "41bea1c27c4a",
+     "score": 0.031754,
+     "bm25": 2.578324,
+     "cosine": 0.359483
+    },
+    {
+     "rank": 3,
+     "path": "web/api/UserClient.js",
+     "symbol": "flushHeader",
+     "start_line": 1,
+     "end_line": 4,
+     "chunk_id": "22f69e727e50",
+     "score": 0.031319,
+     "bm25": 1.502545,
+     "cosine": 0.498202
+    },
+    {
+     "rank": 4,
+     "path": "svc/auth/session.py",
+     "symbol": "retry_shard",
+     "start_line": 6,
+     "end_line": 12,
+     "chunk_id": "44e83d4e1ff0",
+     "score": 0.029958,
+     "bm25": 1.226978,
+     "cosine": 0.399304
+    },
+    {
+     "rank": 5,
+     "path": "src/net/retry.py",
+     "symbol": "encode_digest",
+     "start_line": 25,
+     "end_line": 33,
+     "chunk_id": "23f1144cdd73",
+     "score": 0.029644,
+     "bm25": 2.006871,
+     "cosine": 0.337304
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 1,
+   "commit_id": "c0122",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "src/legacy/old_cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "41bea1c27c4a",
+     "score": 0.032522,
+     "bm25": 2.431497,
+     "cosine": 0.521452
+    },
+    {
+     "rank": 2,
+     "path": "src/net/retry.py",
+     "symbol": "encode_digest",
+     "start_line": 25,
+     "end_line": 33,
+     "chunk_id": "23f1144cdd73",
+     "score": 0.032018,
+     "bm25": 2.006871,
+     "cosine": 0.557781
+    },
+    {
+     "rank": 3,
+     "path": "README.md",
+     "symbol": "Session guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "2cf94537a483",
+     "score": 0.031754,
+     "bm25": 2.272336,
+     "cosine": 0.506089
+    },
+    {
+     "rank": 4,
+     "path": "README.md",
+     "symbol": "When to decode",
+     "start_line": 4,
+     "end_line": 5,
+     "chunk_id": "b857fd7d4ff6",
+     "score": 0.031746,
+     "bm25": 2.272336,
+     "cosine": 0.508168
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "validate_ticket",
+     "start_line": 35,
+     "end_line": 44,
+     "chunk_id": "3890113a811f",
+     "score": 0.029469,
+     "bm25": 1.064314,
+     "cosine": 0.498627
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 1,
+   "commit_id": "c0122",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "README.md",
+     "symbol": "Session guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "2cf94537a483",
+     "score": 0.032787,
+     "bm25": 2.272336,
+     "cosine": 0.381385
+    },
+    {
+     "rank": 2,
+     "path": "README.md",
+     "symbol": "When to decode",
+     "start_line": 4,
+     "end_line": 5,
+     "chunk_id": "b857fd7d4ff6",
+     "score": 0.031514,
+     "bm25": 2.272336,
+     "cosine": 0.287213
+    },
+    {
+     "rank": 3,
+     "path": "src/util/longrun.py",
+     "symbol": "decode_quota",
+     "start_line": 73,
+     "end_line": 80,
+     "chunk_id": "fda19b213ec1",
+     "score": 0.03125,
+     "bm25": 1.600909,
+     "cosine": 0.292263
+    },
+    {
+     "rank": 4,
+     "path": "src/net/retry.py",
+     "symbol": "parse_ledger",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "070db848c38c",
+     "score": 0.030579,
+     "bm25": 1.600909,
+     "cosine": 0.272008
+    },
+    {
+     "rank": 5,
+     "path": "src/legacy/old_cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "41bea1c27c4a",
+     "score": 0.030536,
+     "bm25": 1.376507,
+     "cosine": 0.277881
+    }
+   ]
+  },
+  [
+   {
+    "seq": 4,
+    "status": "BUFFERED",
+    "head_seq": 1
+   },
+   {
+    "seq": 2,
+    "status": "APPLIED",
+    "head_seq": 2
+   },
+   {
+    "seq": 2,
+    "status": "DUPLICATE",
+    "head_seq": 2
+   }
+  ],
+  {
+   "head_seq": 2,
+   "head_commit_id": "c0294"
+  },
+  {
+   "status": "NOT_YET_APPLIED",
+   "hits": []
+  },
+  {
+   "status": "NOT_YET_APPLIED",
+   "hits": []
+  },
+  [
+   {
+    "seq": 3,
+    "status": "APPLIED",
+    "head_seq": 4
+   },
+   {
+    "seq": 3,
+    "status": "CONFLICT",
+    "head_seq": 4
+   }
+  ],
+  {
+   "head_seq": 4,
+   "head_commit_id": "c0422"
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "svc/auth/session.py",
+     "symbol": "decode_digest",
+     "start_line": 27,
+     "end_line": 35,
+     "chunk_id": "19f8ea52ab5c",
+     "score": 0.032522,
+     "bm25": 3.186139,
+     "cosine": 0.416203
+    },
+    {
+     "rank": 2,
+     "path": "web/api/UserClient.js",
+     "symbol": "flushHeader",
+     "start_line": 1,
+     "end_line": 4,
+     "chunk_id": "22f69e727e50",
+     "score": 0.031545,
+     "bm25": 1.552627,
+     "cosine": 0.498202
+    },
+    {
+     "rank": 3,
+     "path": "src/util/cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "4754c5878502",
+     "score": 0.031281,
+     "bm25": 2.866429,
+     "cosine": 0.359483
+    },
+    {
+     "rank": 4,
+     "path": "src/billing/invoice.py",
+     "symbol": "resolve_header",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "8f9a801a0b32",
+     "score": 0.030798,
+     "bm25": 1.344554,
+     "cosine": 0.397229
+    },
+    {
+     "rank": 5,
+     "path": "src/util/longrun.py",
+     "symbol": "schedule_ledger",
+     "start_line": 6,
+     "end_line": 14,
+     "chunk_id": "9e05402920ca",
+     "score": 0.029631,
+     "bm25": 1.15399,
+     "cosine": 0.347716
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "svc/auth/session.py",
+     "symbol": "decode_digest",
+     "start_line": 27,
+     "end_line": 35,
+     "chunk_id": "19f8ea52ab5c",
+     "score": 0.032787,
+     "bm25": 3.057219,
+     "cosine": 0.530419
+    },
+    {
+     "rank": 2,
+     "path": "src/util/cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "4754c5878502",
+     "score": 0.032258,
+     "bm25": 2.206802,
+     "cosine": 0.521452
+    },
+    {
+     "rank": 3,
+     "path": "README.md",
+     "symbol": "When to decode",
+     "start_line": 4,
+     "end_line": 5,
+     "chunk_id": "b857fd7d4ff6",
+     "score": 0.031258,
+     "bm25": 1.796417,
+     "cosine": 0.508168
+    },
+    {
+     "rank": 4,
+     "path": "README.md",
+     "symbol": "Session guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "2cf94537a483",
+     "score": 0.03125,
+     "bm25": 1.796417,
+     "cosine": 0.506089
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "resolve_header",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "8f9a801a0b32",
+     "score": 0.03009,
+     "bm25": 1.209441,
+     "cosine": 0.476913
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "README.md",
+     "symbol": "Session guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "2cf94537a483",
+     "score": 0.032787,
+     "bm25": 1.796417,
+     "cosine": 0.381385
+    },
+    {
+     "rank": 2,
+     "path": "README.md",
+     "symbol": "When to decode",
+     "start_line": 4,
+     "end_line": 5,
+     "chunk_id": "b857fd7d4ff6",
+     "score": 0.031514,
+     "bm25": 1.796417,
+     "cosine": 0.287213
+    },
+    {
+     "rank": 3,
+     "path": "svc/auth/session.py",
+     "symbol": "decode_digest",
+     "start_line": 27,
+     "end_line": 35,
+     "chunk_id": "19f8ea52ab5c",
+     "score": 0.031514,
+     "bm25": 1.15399,
+     "cosine": 0.321725
+    },
+    {
+     "rank": 4,
+     "path": "src/util/longrun.py",
+     "symbol": "decode_quota",
+     "start_line": 73,
+     "end_line": 80,
+     "chunk_id": "fda19b213ec1",
+     "score": 0.031498,
+     "bm25": 1.270489,
+     "cosine": 0.292263
+    },
+    {
+     "rank": 5,
+     "path": "src/util/cache.py",
+     "symbol": "rotate_header",
+     "start_line": 16,
+     "end_line": 25,
+     "chunk_id": "4754c5878502",
+     "score": 0.030303,
+     "bm25": 1.103401,
+     "cosine": 0.277881
+    }
+   ]
+  },
+  {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": []
+  },
+  {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": []
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "docs/guide.md",
+     "symbol": "Troubleshooting",
+     "start_line": 7,
+     "end_line": 8,
+     "chunk_id": "0bd4711dffc6",
+     "score": 0.032522,
+     "bm25": 5.849955,
+     "cosine": 0.536597
+    },
+    {
+     "rank": 2,
+     "path": "README.md",
+     "symbol": "Troubleshooting",
+     "start_line": 7,
+     "end_line": 8,
+     "chunk_id": "57e0765a7ade",
+     "score": 0.032522,
+     "bm25": 3.385467,
+     "cosine": 0.536661
+    },
+    {
+     "rank": 3,
+     "path": "README.md",
+     "symbol": "Session guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "2cf94537a483",
+     "score": 0.03101,
+     "bm25": 3.069147,
+     "cosine": 0.459282
+    },
+    {
+     "rank": 4,
+     "path": "docs/guide.md",
+     "symbol": "Ticket guide",
+     "start_line": 1,
+     "end_line": 2,
+     "chunk_id": "61aef93f2e7b",
+     "score": 0.029762,
+     "bm25": 3.293033,
+     "cosine": 0.420834
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "resolve_header",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "8f9a801a0b32",
+     "score": 0.015873,
+     "bm25": 0.0,
+     "cosine": 0.482433
+    }
+   ]
+  },
+  {
+   "status": "INSUFFICIENT_EVIDENCE",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": []
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "web/api/UserClient.js",
+     "symbol": "schedulePayload",
+     "start_line": 6,
+     "end_line": 9,
+     "chunk_id": "ea3f586e9c19",
+     "score": 0.030622,
+     "bm25": 4.952841,
+     "cosine": 0.267942
+    },
+    {
+     "rank": 2,
+     "path": "web/api/UserClient.js",
+     "symbol": "flushHeader",
+     "start_line": 1,
+     "end_line": 4,
+     "chunk_id": "22f69e727e50",
+     "score": 0.02938,
+     "bm25": 4.952841,
+     "cosine": 0.194325
+    },
+    {
+     "rank": 3,
+     "path": "web/api/UserClient.js",
+     "symbol": "flushCursor",
+     "start_line": 11,
+     "end_line": 14,
+     "chunk_id": "4a11a62a4a07",
+     "score": 0.029206,
+     "bm25": 4.952841,
+     "cosine": 0.219317
+    },
+    {
+     "rank": 4,
+     "path": "src/util/cache.py",
+     "symbol": "validate_session",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "33ee53c5a8ea",
+     "score": 0.016393,
+     "bm25": 0.0,
+     "cosine": 0.345574
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "resolve_header",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "8f9a801a0b32",
+     "score": 0.016129,
+     "bm25": 0.0,
+     "cosine": 0.302994
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "web/api/UserClient.js",
+     "symbol": "flushCursor",
+     "start_line": 11,
+     "end_line": 14,
+     "chunk_id": "4a11a62a4a07",
+     "score": 0.032787,
+     "bm25": 2.474088,
+     "cosine": 0.460044
+    },
+    {
+     "rank": 2,
+     "path": "src/billing/invoice.py",
+     "symbol": "schedule_cursor",
+     "start_line": 16,
+     "end_line": 23,
+     "chunk_id": "6fcdb6dca566",
+     "score": 0.032258,
+     "bm25": 2.213783,
+     "cosine": 0.366091
+    },
+    {
+     "rank": 3,
+     "path": "svc/auth/session.py",
+     "symbol": "decode_digest",
+     "start_line": 27,
+     "end_line": 35,
+     "chunk_id": "19f8ea52ab5c",
+     "score": 0.030777,
+     "bm25": 1.475317,
+     "cosine": 0.258971
+    },
+    {
+     "rank": 4,
+     "path": "src/util/longrun.py",
+     "symbol": "schedule_ledger",
+     "start_line": 6,
+     "end_line": 14,
+     "chunk_id": "9e05402920ca",
+     "score": 0.030536,
+     "bm25": 1.475317,
+     "cosine": 0.23181
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "resolve_header",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "8f9a801a0b32",
+     "score": 0.030331,
+     "bm25": 1.546208,
+     "cosine": 0.188684
+    }
+   ]
+  },
+  {
+   "status": "ANSWER",
+   "seq": 4,
+   "commit_id": "c0422",
+   "hits": [
+    {
+     "rank": 1,
+     "path": "src/util/cache.py",
+     "symbol": "validate_session",
+     "start_line": 6,
+     "end_line": 13,
+     "chunk_id": "33ee53c5a8ea",
+     "score": 0.032787,
+     "bm25": 2.175452,
+     "cosine": 0.214087
+    },
+    {
+     "rank": 2,
+     "path": "svc/auth/session.py",
+     "symbol": "validate_webhook",
+     "start_line": 6,
+     "end_line": 15,
+     "chunk_id": "5ddc2cdf2947",
+     "score": 0.030622,
+     "bm25": 1.395032,
+     "cosine": 0.120182
+    },
+    {
+     "rank": 3,
+     "path": "src/util/longrun.py",
+     "symbol": "merge_payload#2",
+     "start_line": 57,
+     "end_line": 70,
+     "chunk_id": "5e3a1522e4dd",
+     "score": 0.028958,
+     "bm25": 1.192785,
+     "cosine": 0.065527
+    },
+    {
+     "rank": 4,
+     "path": "src/util/longrun.py",
+     "symbol": "merge_payload#1",
+     "start_line": 37,
+     "end_line": 66,
+     "chunk_id": "f62ccb9e35fc",
+     "score": 0.02886,
+     "bm25": 1.217863,
+     "cosine": 0.061451
+    },
+    {
+     "rank": 5,
+     "path": "src/billing/invoice.py",
+     "symbol": "<header>",
+     "start_line": 1,
+     "end_line": 4,
+     "chunk_id": "948f7e069b7d",
+     "score": 0.016129,
+     "bm25": 0.0,
+     "cosine": 0.196589
+    }
+   ]
+  },
+  {
+   "status": "OK",
+   "seq": 4,
+   "index_hash": "f68711dd4bab089ae46f79e07a312e3f7d543dfca0eb13d4506666015c04782b"
+  },
+  [
+   {
+    "seq": 5,
+    "status": "APPLIED",
+    "head_seq": 5
+   },
+   {
+    "seq": 6,
+    "status": "REJECTED",
+    "head_seq": 6
+   }
+  ],
+  {
+   "head_seq": 6,
+   "head_commit_id": "c0626"
+  }
+ ]
+}

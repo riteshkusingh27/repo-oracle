@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!repooracle-legacy/
+!repooracle-legacy/repooracle/
+!repooracle-legacy/repooracle/**
+**/__pycache__/

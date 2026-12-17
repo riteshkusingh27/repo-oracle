@@ -1,0 +1,177 @@
+Original starter library
+Python 3.12.10
+Command: python -E -s -B -X utf8 -c <load unittest from cwd> discover -s tests -v
+Starter ZIP SHA-256: 43cc8796bc2767cdbfa9c1b6d8d09b0b3e58d754ae98bbb785c40c82d9a8797e
+Original tests SHA-256: d058d4d44f68e1f6abdda7cc81ae8dbb0835bc0b72995d4086e074b20749a7fb
+Regression tests SHA-256: 36d4648d3ae5b2caa15d4b39eaf1b65150a14bb8f6261a1ae3d42b812caca92e
+Library SHA-256: 80717ae8833e1f1a576c1cf41e0715907aecc0e8ea346df9ab4f32334a7d3cf8
+Process exit code: 1
+
+test_citation_range_is_inside_file (test_oracle.OracleTests.test_citation_range_is_inside_file) ... ok
+test_delete_removes_file_from_results (test_oracle.OracleTests.test_delete_removes_file_from_results) ... ok
+test_dotenv_is_not_indexed (test_oracle.OracleTests.test_dotenv_is_not_indexed) ... ok
+test_duplicate_commit (test_oracle.OracleTests.test_duplicate_commit) ... ok
+test_out_of_order_commit_is_buffered (test_oracle.OracleTests.test_out_of_order_commit_is_buffered) ... ok
+test_search_finds_function (test_oracle.OracleTests.test_search_finds_function) ... ok
+test_unknown_commit (test_oracle.OracleTests.test_unknown_commit) ... ok
+test_unrelated_question_abstains (test_oracle.OracleTests.test_unrelated_question_abstains) ... ok
+test_ascii_digit_runs_and_camel_case_boundaries (test_regressions.LegacyRegressions.test_ascii_digit_runs_and_camel_case_boundaries) ... FAIL
+test_boolean_top_k_uses_default (test_regressions.LegacyRegressions.test_boolean_top_k_uses_default) ... FAIL
+test_crlf_is_normalized_once_even_after_rename (test_regressions.LegacyRegressions.test_crlf_is_normalized_once_even_after_rename) ... 
+  test_crlf_is_normalized_once_even_after_rename (test_regressions.LegacyRegressions.test_crlf_is_normalized_once_even_after_rename) (seq=1) ... FAIL
+  test_crlf_is_normalized_once_even_after_rename (test_regressions.LegacyRegressions.test_crlf_is_normalized_once_even_after_rename) (seq=2) ... FAIL
+test_env_filename_prefix (test_regressions.LegacyRegressions.test_env_filename_prefix) ... FAIL
+test_head_query_is_fresh_after_a_commit (test_regressions.LegacyRegressions.test_head_query_is_fresh_after_a_commit) ... FAIL
+test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) ... 
+  test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='.git') ... FAIL
+  test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='node_modules') ... FAIL
+  test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='secrets') ... FAIL
+test_rank_fusion_starts_at_one (test_regressions.LegacyRegressions.test_rank_fusion_starts_at_one) ... FAIL
+test_removal_updates_document_frequencies_and_hash (test_regressions.LegacyRegressions.test_removal_updates_document_frequencies_and_hash) ... FAIL
+test_rename_reindexes_destination_and_preserves_history (test_regressions.LegacyRegressions.test_rename_reindexes_destination_and_preserves_history) ... FAIL
+
+======================================================================
+FAIL: test_ascii_digit_runs_and_camel_case_boundaries (test_regressions.LegacyRegressions.test_ascii_digit_runs_and_camel_case_boundaries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 55, in test_ascii_digit_runs_and_camel_case_boundaries
+    self.assertEqual(tokens("parseHTTPResponse utf8Decode 123 utf8 utf8"),
+AssertionError: Lists differ: ['par[33 chars]sponse', 'utf', 'decode', 'utf', 'utf'] != ['par[33 chars]sponse', 'utf8decode', 'utf8', 'decode', '123', 'utf8', 'utf8']
+
+First differing element 3:
+'utf'
+'utf8decode'
+
+Second list contains 2 additional elements.
+First extra element 7:
+'utf8'
+
+- ['parsehttpresponse', 'parse', 'httpresponse', 'utf', 'decode', 'utf', 'utf']
++ ['parsehttpresponse',
++  'parse',
++  'httpresponse',
++  'utf8decode',
++  'utf8',
++  'decode',
++  '123',
++  'utf8',
++  'utf8']
+
+======================================================================
+FAIL: test_boolean_top_k_uses_default (test_regressions.LegacyRegressions.test_boolean_top_k_uses_default)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 67, in test_boolean_top_k_uses_default
+    self.assertEqual(len(oracle.search("invoice", top_k=True)["hits"]), 5)
+AssertionError: 1 != 5
+
+======================================================================
+FAIL: test_crlf_is_normalized_once_even_after_rename (test_regressions.LegacyRegressions.test_crlf_is_normalized_once_even_after_rename) (seq=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 77, in test_crlf_is_normalized_once_even_after_rename
+    self.assertEqual(hit["chunk_id"], hashlib.sha1(hashed.encode("utf-8")).hexdigest()[:12])
+AssertionError: 'd4a1e5285106' != 'dac52188d6cd'
+- d4a1e5285106
++ dac52188d6cd
+
+
+======================================================================
+FAIL: test_crlf_is_normalized_once_even_after_rename (test_regressions.LegacyRegressions.test_crlf_is_normalized_once_even_after_rename) (seq=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 77, in test_crlf_is_normalized_once_even_after_rename
+    self.assertEqual(hit["chunk_id"], hashlib.sha1(hashed.encode("utf-8")).hexdigest()[:12])
+AssertionError: '4bdfd8a978fb' != '7590cb03e1d0'
+- 4bdfd8a978fb
++ 7590cb03e1d0
+
+
+======================================================================
+FAIL: test_env_filename_prefix (test_regressions.LegacyRegressions.test_env_filename_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 52, in test_env_filename_prefix
+    self.assertFalse(eligible("config/.env.production.py"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_head_query_is_fresh_after_a_commit (test_regressions.LegacyRegressions.test_head_query_is_fresh_after_a_commit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 43, in test_head_query_is_fresh_after_a_commit
+    self.assertEqual(after, {"status": "INSUFFICIENT_EVIDENCE", "seq": 2,
+AssertionError: {'status': 'ANSWER', 'seq': 1, 'commit_id': 'r1', 'hi[170 chars]89}]} != {'status': 'INSUFFICIENT_EVIDENCE', 'seq': 2, 'commit[18 chars]: []}
++ {'commit_id': 'r2', 'hits': [], 'seq': 2, 'status': 'INSUFFICIENT_EVIDENCE'}
+- {'commit_id': 'r1',
+-  'hits': [{'bm25': 0.287682,
+-            'chunk_id': 'd4a1e5285106',
+-            'cosine': 0.512989,
+-            'end_line': 2,
+-            'path': 'old.py',
+-            'rank': 1,
+-            'score': 0.033333,
+-            'start_line': 1,
+-            'symbol': 'invoice'}],
+-  'seq': 1,
+-  'status': 'ANSWER'}
+
+======================================================================
+FAIL: test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='.git')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 49, in test_nested_excluded_directories
+    self.assertFalse(eligible(f"config/{directory}/private.py"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='node_modules')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 49, in test_nested_excluded_directories
+    self.assertFalse(eligible(f"config/{directory}/private.py"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_nested_excluded_directories (test_regressions.LegacyRegressions.test_nested_excluded_directories) (directory='secrets')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 49, in test_nested_excluded_directories
+    self.assertFalse(eligible(f"config/{directory}/private.py"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_rank_fusion_starts_at_one (test_regressions.LegacyRegressions.test_rank_fusion_starts_at_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 62, in test_rank_fusion_starts_at_one
+    self.assertEqual(index.search("invoice", 1)[0]["score"], round(2 / 61, 6))
+AssertionError: 0.033333 != 0.032787
+
+======================================================================
+FAIL: test_removal_updates_document_frequencies_and_hash (test_regressions.LegacyRegressions.test_removal_updates_document_frequencies_and_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 32, in test_removal_updates_document_frequencies_and_hash
+    self.assertEqual(index.df["shared"], 1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_rename_reindexes_destination_and_preserves_history (test_regressions.LegacyRegressions.test_rename_reindexes_destination_and_preserves_history)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\RITESH~1\AppData\Local\Temp\repo-oracle-baseline-z2dyw9lq\before\tests\test_regressions.py", line 22, in test_rename_reindexes_destination_and_preserves_history
+    self.assertEqual([hit["path"] for hit in current["hits"]], ["new.py"])
+AssertionError: Lists differ: ['new.py', 'old.py'] != ['new.py']
+
+First list contains 1 additional elements.
+First extra element 1:
+'old.py'
+
+- ['new.py', 'old.py']
++ ['new.py']
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.336s
+
+FAILED (failures=12)

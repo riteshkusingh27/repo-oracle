@@ -1,0 +1,485 @@
+{
+ "name": "repo_story",
+ "script": [
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 1,
+     "commit_id": "c0122",
+     "ops": [
+      {
+       "op": "ADD",
+       "path": "svc/auth/session.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef retry_shard(value):\n    \"\"\"Falls back to the shard cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"shard missing\")\n    step0 = parse_ticket(value, 0)\n    step1 = encode_ticket(value, 1)\n    return resolve_ledger(value)\n\n\ndef rotate_cache(value):\n    \"\"\"Make sure the cache is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"cache missing\")\n    step0 = validate_quota(value, 0)\n    step1 = audit_webhook(value, 1)\n    return validate_token(value)\n\n\ndef encode_ticket(value):\n    \"\"\"Never log the raw ticket.\"\"\"\n    if not value:\n        raise ValueError(\"ticket missing\")\n    step0 = refresh_token(value, 0)\n    step1 = resolve_digest(value, 1)\n    return resolve_token(value)\n\n\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/billing/invoice.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef schedule_webhook(value):\n    \"\"\"Make sure the webhook is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"webhook missing\")\n    step0 = validate_payload(value, 0)\n    step1 = validate_token(value, 1)\n    step2 = audit_payload(value, 2)\n    step3 = flush_payload(value, 3)\n    return audit_manifest(value)\n\n\ndef resolve_invoice(value):\n    \"\"\"Make sure the invoice is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"invoice missing\")\n    step0 = flush_shard(value, 0)\n    step1 = rotate_ticket(value, 1)\n    return compress_cursor(value)\n\n\ndef rotate_shard(value):\n    \"\"\"Called by the scheduler after every rotate cycle.\"\"\"\n    if not value:\n        raise ValueError(\"shard missing\")\n    step0 = validate_token(value, 0)\n    step1 = hydrate_ledger(value, 1)\n    return resolve_cache(value)\n\n\ndef validate_ticket(value):\n    \"\"\"Make sure the ticket is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"ticket missing\")\n    step0 = rotate_webhook(value, 0)\n    step1 = encode_session(value, 1)\n    step2 = resolve_webhook(value, 2)\n    step3 = flush_digest(value, 3)\n    step4 = parse_shard(value, 4)\n    return validate_manifest(value)\n\n\n"
+      },
+      {
+       "op": "ADD",
+       "path": "web/api/UserClient.js",
+       "content": "function flushHeader(input) {\n  const headerValue = hydrateDigest(input);\n  return headerValue;\n}\n\nfunction schedulePayload(input) {\n  const payloadValue = flushQuota(input);\n  return payloadValue;\n}\n\nfunction flushCursor(input) {\n  const cursorValue = scheduleCache(input);\n  return cursorValue;\n}\n"
+      },
+      {
+       "op": "ADD",
+       "path": "docs/guide.md",
+       "content": "# Ticket guide\nThis guide explains how to compress a ticket.\n\n## When to compress\nUse it after a ticket was received.\n\n## Troubleshooting\nIf the ticket is empty, check the cache.\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/util/longrun.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef schedule_ledger(value):\n    \"\"\"Falls back to the ledger cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"ledger missing\")\n    step0 = validate_invoice(value, 0)\n    step1 = validate_cursor(value, 1)\n    step2 = merge_digest(value, 2)\n    step3 = refresh_quota(value, 3)\n    return audit_ticket(value)\n\n\ndef merge_payload(value):\n    \"\"\"Make sure the payload is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"payload missing\")\n    step0 = validate_session(value, 0)\n    step1 = refresh_payload(value, 1)\n    step2 = retry_invoice(value, 2)\n    step3 = schedule_quota(value, 3)\n    step4 = validate_header(value, 4)\n    step5 = audit_invoice(value, 5)\n    step6 = audit_ledger(value, 6)\n    step7 = flush_cache(value, 7)\n    step8 = hydrate_invoice(value, 8)\n    step9 = resolve_token(value, 9)\n    step10 = audit_cache(value, 10)\n    step11 = flush_header(value, 11)\n    step12 = rotate_webhook(value, 12)\n    step13 = validate_digest(value, 13)\n    step14 = rotate_cursor(value, 14)\n    step15 = compress_manifest(value, 15)\n    step16 = encode_cursor(value, 16)\n    step17 = validate_webhook(value, 17)\n    step18 = refresh_quota(value, 18)\n    step19 = audit_session(value, 19)\n    step20 = encode_header(value, 20)\n    step21 = validate_digest(value, 21)\n    step22 = schedule_cache(value, 22)\n    step23 = flush_quota(value, 23)\n    step24 = merge_quota(value, 24)\n    step25 = parse_quota(value, 25)\n    step26 = decode_digest(value, 26)\n    step27 = flush_quota(value, 27)\n    step28 = rotate_invoice(value, 28)\n    step29 = flush_invoice(value, 29)\n    step30 = retry_header(value, 30)\n    step31 = rotate_digest(value, 31)\n    step32 = audit_quota(value, 32)\n    step33 = flush_payload(value, 33)\n    step34 = audit_invoice(value, 34)\n    step35 = retry_quota(value, 35)\n    step36 = hydrate_token(value, 36)\n    step37 = compress_cursor(value, 37)\n    step38 = parse_ticket(value, 38)\n    step39 = schedule_session(value, 39)\n    step40 = encode_shard(value, 40)\n    step41 = merge_ticket(value, 41)\n    step42 = encode_token(value, 42)\n    step43 = parse_ticket(value, 43)\n    step44 = resolve_cursor(value, 44)\n    step45 = resolve_manifest(value, 45)\n    step46 = schedule_invoice(value, 46)\n    step47 = retry_digest(value, 47)\n    step48 = audit_payload(value, 48)\n    return compress_invoice(value)\n\n\ndef decode_quota(value):\n    \"\"\"Never log the raw quota.\"\"\"\n    if not value:\n        raise ValueError(\"quota missing\")\n    step0 = validate_invoice(value, 0)\n    step1 = merge_cache(value, 1)\n    step2 = flush_invoice(value, 2)\n    return audit_ticket(value)\n\n\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/legacy/old_cache.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef validate_session(value):\n    \"\"\"Never log the raw session.\"\"\"\n    if not value:\n        raise ValueError(\"session missing\")\n    step0 = encode_invoice(value, 0)\n    step1 = retry_manifest(value, 1)\n    step2 = validate_session(value, 2)\n    return retry_shard(value)\n\n\ndef rotate_header(value):\n    \"\"\"Make sure the header is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"header missing\")\n    step0 = resolve_webhook(value, 0)\n    step1 = encode_invoice(value, 1)\n    step2 = merge_invoice(value, 2)\n    step3 = decode_webhook(value, 3)\n    step4 = flush_ticket(value, 4)\n    return resolve_digest(value)\n\n\ndef encode_ledger(value):\n    \"\"\"Make sure the ledger is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"ledger missing\")\n    step0 = refresh_ledger(value, 0)\n    step1 = encode_manifest(value, 1)\n    return audit_cursor(value)\n\n\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/net/retry.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef parse_ledger(value):\n    \"\"\"Never log the raw ledger.\"\"\"\n    if not value:\n        raise ValueError(\"ledger missing\")\n    step0 = validate_payload(value, 0)\n    step1 = schedule_session(value, 1)\n    step2 = decode_cursor(value, 2)\n    return validate_ticket(value)\n\n\ndef rotate_invoice(value):\n    \"\"\"Called by the scheduler after every rotate cycle.\"\"\"\n    if not value:\n        raise ValueError(\"invoice missing\")\n    step0 = compress_shard(value, 0)\n    step1 = hydrate_quota(value, 1)\n    return validate_invoice(value)\n\n\ndef encode_digest(value):\n    \"\"\"Make sure the digest is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"digest missing\")\n    step0 = audit_cursor(value, 0)\n    step1 = parse_digest(value, 1)\n    step2 = schedule_invoice(value, 2)\n    step3 = validate_payload(value, 3)\n    return merge_header(value)\n\n\n"
+      },
+      {
+       "op": "ADD",
+       "path": "config/secrets/keys.py",
+       "content": "def secret_token():\n    return 'hunter2-api-key'\n"
+      },
+      {
+       "op": "ADD",
+       "path": ".env.local",
+       "content": "API_SECRET_KEY=abc123\n"
+      },
+      {
+       "op": "ADD",
+       "path": "README.md",
+       "content": "# Session guide\nThis guide explains how to decode a session.\n\n## When to decode\nUse it after a session was received.\n\n## Troubleshooting\nIf the session is empty, check the session.\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "head"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "HEAD"
+  },
+  {
+   "op": "search",
+   "question": "where is the decode digest implemented",
+   "as_of": "HEAD"
+  },
+  {
+   "op": "search",
+   "question": "utf8 decode",
+   "as_of": "HEAD"
+  },
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 4,
+     "commit_id": "c0422",
+     "ops": [
+      {
+       "op": "DELETE",
+       "path": "src/net/retry.py"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "commit_id": "c0294",
+     "ops": [
+      {
+       "op": "MODIFY",
+       "path": "src/billing/invoice.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef resolve_header(value):\n    \"\"\"Falls back to the header cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"header missing\")\n    step0 = decode_session(value, 0)\n    step1 = validate_session(value, 1)\n    step2 = parse_cursor(value, 2)\n    return rotate_invoice(value)\n\n\ndef schedule_cursor(value):\n    \"\"\"Falls back to the cursor cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"cursor missing\")\n    step0 = validate_header(value, 0)\n    step1 = rotate_payload(value, 1)\n    step2 = audit_cursor(value, 2)\n    return merge_invoice(value)\n\n\n"
+      },
+      {
+       "op": "MODIFY",
+       "path": "svc/auth/session.py",
+       "content": "import os\r\nimport logging\r\n\r\nLOG = logging.getLogger(__name__)\r\n\r\ndef validate_webhook(value):\r\n    \"\"\"Called by the scheduler after every validate cycle.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"webhook missing\")\r\n    step0 = schedule_session(value, 0)\r\n    step1 = retry_token(value, 1)\r\n    step2 = refresh_quota(value, 2)\r\n    step3 = schedule_token(value, 3)\r\n    step4 = refresh_shard(value, 4)\r\n    return audit_manifest(value)\r\n\r\n\r\ndef schedule_ticket(value):\r\n    \"\"\"Never log the raw ticket.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"ticket missing\")\r\n    step0 = hydrate_session(value, 0)\r\n    step1 = refresh_cursor(value, 1)\r\n    return flush_token(value)\r\n\r\n\r\ndef decode_digest(value):\r\n    \"\"\"Falls back to the digest cache when the network fails.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"digest missing\")\r\n    step0 = resolve_manifest(value, 0)\r\n    step1 = rotate_webhook(value, 1)\r\n    step2 = rotate_quota(value, 2)\r\n    step3 = merge_cursor(value, 3)\r\n    return audit_session(value)\r\n\r\n\r\n"
+      }
+     ]
+    },
+    {
+     "seq": 2,
+     "commit_id": "c0294",
+     "ops": [
+      {
+       "op": "MODIFY",
+       "path": "src/billing/invoice.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef resolve_header(value):\n    \"\"\"Falls back to the header cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"header missing\")\n    step0 = decode_session(value, 0)\n    step1 = validate_session(value, 1)\n    step2 = parse_cursor(value, 2)\n    return rotate_invoice(value)\n\n\ndef schedule_cursor(value):\n    \"\"\"Falls back to the cursor cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"cursor missing\")\n    step0 = validate_header(value, 0)\n    step1 = rotate_payload(value, 1)\n    step2 = audit_cursor(value, 2)\n    return merge_invoice(value)\n\n\n"
+      },
+      {
+       "op": "MODIFY",
+       "path": "svc/auth/session.py",
+       "content": "import os\r\nimport logging\r\n\r\nLOG = logging.getLogger(__name__)\r\n\r\ndef validate_webhook(value):\r\n    \"\"\"Called by the scheduler after every validate cycle.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"webhook missing\")\r\n    step0 = schedule_session(value, 0)\r\n    step1 = retry_token(value, 1)\r\n    step2 = refresh_quota(value, 2)\r\n    step3 = schedule_token(value, 3)\r\n    step4 = refresh_shard(value, 4)\r\n    return audit_manifest(value)\r\n\r\n\r\ndef schedule_ticket(value):\r\n    \"\"\"Never log the raw ticket.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"ticket missing\")\r\n    step0 = hydrate_session(value, 0)\r\n    step1 = refresh_cursor(value, 1)\r\n    return flush_token(value)\r\n\r\n\r\ndef decode_digest(value):\r\n    \"\"\"Falls back to the digest cache when the network fails.\"\"\"\r\n    if not value:\r\n        raise ValueError(\"digest missing\")\r\n    step0 = resolve_manifest(value, 0)\r\n    step1 = rotate_webhook(value, 1)\r\n    step2 = rotate_quota(value, 2)\r\n    step3 = merge_cursor(value, 3)\r\n    return audit_session(value)\r\n\r\n\r\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "head"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": 4
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "c0422"
+  },
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 3,
+     "commit_id": "c0345",
+     "ops": [
+      {
+       "op": "RENAME",
+       "path": "src/legacy/old_cache.py",
+       "new_path": "src/util/cache.py"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "commit_id": "cx-conflict",
+     "ops": [
+      {
+       "op": "RENAME",
+       "path": "src/legacy/old_cache.py",
+       "new_path": "src/util/cache.py"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "head"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "where is the decode digest implemented",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "utf8 decode",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "which function does secret token handling",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "kubernetes helm chart rollout canary",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "what does the guide say about troubleshooting",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "api secret key",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "user client",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "cursor cache",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "search",
+   "question": "retry",
+   "as_of": "HEAD",
+   "top_k": 5
+  },
+  {
+   "op": "index_hash",
+   "as_of": "HEAD"
+  },
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 5,
+     "commit_id": "c0543",
+     "ops": [
+      {
+       "op": "ADD",
+       "path": "src/codec/utf8.py",
+       "content": "def utf8Decode(data):\n    return data.decode('utf8')\n\ndef decode_utf16(data):\n    return data\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/x/secrets/token.py",
+       "content": "def stolen_token():\n    return 'do-not-index'\n"
+      },
+      {
+       "op": "ADD",
+       "path": ".env.production",
+       "content": "DB_PASSWORD=hunter3\n"
+      },
+      {
+       "op": "ADD",
+       "path": "node_modules/pkg/index.js",
+       "content": "function leftPad(s) { return s; }\n"
+      }
+     ]
+    },
+    {
+     "seq": 6,
+     "commit_id": "c0626",
+     "ops": [
+      {
+       "op": "RENAME",
+       "path": "docs/guide.md",
+       "new_path": "README.md"
+      },
+      {
+       "op": "ADD",
+       "path": "src/never.py",
+       "content": "def never_added(x):\n    return x\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "head"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "where is the decode digest implemented",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "utf8 decode",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "which function does secret token handling",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "kubernetes helm chart rollout canary",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "what does the guide say about troubleshooting",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "api secret key",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "user client",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "cursor cache",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "retry",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "utf8Decode",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "decode utf16 data",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "never added",
+   "as_of": "HEAD",
+   "top_k": 7
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": 2
+  },
+  {
+   "op": "search",
+   "question": "where is the decode digest implemented",
+   "as_of": "c0122"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": 99
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "nope"
+  },
+  {
+   "op": "index_hash",
+   "as_of": 2
+  },
+  {
+   "op": "index_hash",
+   "as_of": 5
+  },
+  {
+   "op": "index_hash",
+   "as_of": "HEAD"
+  },
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 8,
+     "commit_id": "bad",
+     "ops": [
+      {
+       "op": "ADD",
+       "path": "x.py"
+      }
+     ]
+    },
+    {
+     "seq": "9"
+    }
+   ]
+  },
+  {
+   "op": "commits",
+   "commits": [
+    {
+     "seq": 7,
+     "commit_id": "c0772",
+     "ops": [
+      {
+       "op": "MODIFY",
+       "path": "docs/guide.md",
+       "content": "# Token guide\nThis guide explains how to hydrate a token.\n\n## When to hydrate\nUse it after a token was received.\n\n## Troubleshooting\nIf the token is empty, check the header.\n"
+      },
+      {
+       "op": "ADD",
+       "path": "src/net/retry.py",
+       "content": "import os\nimport logging\n\nLOG = logging.getLogger(__name__)\n\ndef refresh_shard(value):\n    \"\"\"Make sure the shard is valid before it is stored.\"\"\"\n    if not value:\n        raise ValueError(\"shard missing\")\n    step0 = rotate_shard(value, 0)\n    step1 = compress_webhook(value, 1)\n    return compress_cursor(value)\n\n\ndef schedule_manifest(value):\n    \"\"\"Falls back to the manifest cache when the network fails.\"\"\"\n    if not value:\n        raise ValueError(\"manifest missing\")\n    step0 = hydrate_invoice(value, 0)\n    step1 = hydrate_webhook(value, 1)\n    return flush_session(value)\n\n\n"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "head"
+  },
+  {
+   "op": "search",
+   "question": "how does the resolve digest work",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "where is the decode digest implemented",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "utf8 decode",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "which function does secret token handling",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "kubernetes helm chart rollout canary",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "what does the guide say about troubleshooting",
+   "as_of": "HEAD",
+   "top_k": 4
+  },
+  {
+   "op": "search",
+   "question": "what does the guide say about troubleshooting",
+   "as_of": 6
+  },
+  {
+   "op": "index_hash",
+   "as_of": "HEAD"
+  }
+ ]
+}
